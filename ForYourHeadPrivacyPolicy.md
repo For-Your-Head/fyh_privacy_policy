@@ -5,7 +5,7 @@
 
 # For Your Head Privacy Policy
 
-**Last updated: 23 November 2026**
+**Last updated: 4 December 2026**
 
 This policy explains what information the For Your Head app ("the App") collects, why, who it is shared with, and the choices you have. The App is made by For Your Head LLC ("we", "us"). If you have any questions, email us at [info@foryourheadapp.com](mailto:info@foryourheadapp.com).
 
@@ -21,13 +21,13 @@ This policy explains what information the For Your Head app ("the App") collects
 ### 1. Your account
 
 - **Anonymous ID.** When you first open the App, we create an anonymous account ID using Google Firebase Authentication, so the App can work without you signing in.
-- **Sign in with Apple or Google (optional).** If you choose to sign in, Firebase Authentication receives an account identifier from Apple or Google and, depending on what you allow, your email address and basic profile information. Apple lets you hide your real email address with "Hide My Email".
+- **Sign in with Apple or Google (optional).** If you choose to sign in, Firebase Authentication receives an account identifier from Apple or Google and, depending on what you allow, your email address and your name. Apple lets you hide your real email address with "Hide My Email". Signing in keeps your decks unlocked on any phone.
 
 ### 2. Purchases
 
 - If you unlock a deck, we store the IDs of the decks you own against your account ID in our database (Google Cloud Firestore), so they stay unlocked on any phone where you sign in.
 - Payments are handled by Apple (App Store) or Google (Google Play). We never see or store your card details.
-- We use **RevenueCat** to confirm and restore purchases. RevenueCat receives your account ID and your purchase history from the store.
+- We use **RevenueCat** to confirm and restore purchases. RevenueCat receives your account ID and your purchase history from the store. RevenueCat also passes purchase events (which deck, price and currency) to our Firebase Analytics, so we can see which decks people buy.
 
 ### 3. How you use the App (analytics)
 
@@ -35,18 +35,32 @@ We use **Google Firebase Analytics** to understand how the App is used and to im
 
 - screens you view, decks you open and finish, game modes you play, and buttons you tap (for example Share, Save and Play again);
 - settings you change (for example round length, sound effects and passes per round);
-- purchases you start;
-- the words you type into the deck search.
+- purchases you start and complete;
+- the radio station (FM) and language you choose;
+- whether you played over FaceTime (SharePlay), and how many players joined;
+- the length of what you type into the deck search (not the words themselves).
 
-Firebase Analytics also collects some information automatically, such as your device model, operating system and app version, an app instance identifier, and your approximate country or region.
+Analytics events are linked to your account ID, so we can tell how many different people use a feature. Firebase Analytics also collects some information automatically, such as your device model, operating system and app version, an app instance identifier, and your approximate country or region. We also record whether the App was installed from the App Store or from a test build, so testers don't count in our reports.
 
-### 4. Deck search
+### 4. Crashes and performance
 
-When you search for a deck, your search text is sent to **Algolia**, the service that powers our search, so it can return matching decks.
+We use **Firebase Crashlytics** to receive a report when the App crashes or hits an error (what went wrong, your device model, operating system and app version), linked to your account ID so we can fix problems you run into. We use **Firebase Performance Monitoring** to measure how fast the App starts and loads (timings, device and network type, and your approximate region from your IP address).
 
-### 5. Notifications
+### 5. Deck search
 
-If you allow notifications, **Firebase Cloud Messaging** gives your device a notification token so we can send you updates such as new decks. You can turn notifications off at any time in your phone's settings.
+Deck search runs on your phone. What you type is not sent to us or anyone else.
+
+### 6. Notifications
+
+If you allow notifications, **Firebase Cloud Messaging** gives your device a notification token so we can send you updates such as new decks. To send each message in the right language, your phone joins a topic for your language and one for your radio station. You can turn notifications off at any time in your phone's settings.
+
+### 7. Playing over FaceTime (SharePlay)
+
+If you start or join a game over FaceTime, the App uses Apple's SharePlay to send the game to the other people on the call: player names you type, the deck, the words for each turn and the scores. This goes between the phones on the call through Apple's SharePlay; it is not sent to our servers. Video and audio of the call are handled by FaceTime, not by the App.
+
+### 8. Deck content and clips
+
+The App downloads decks, cover art and short "From the FYH crew" videos from our servers (Google Firebase Hosting and Cloud Storage). Like any web request, these downloads reveal your IP address to Google, which hosts them.
 
 ## Information that stays on your phone
 
@@ -60,18 +74,17 @@ We use the information above to:
 
 - run the App and your account, and keep your purchased decks unlocked;
 - confirm and restore purchases;
-- return search results;
-- send notifications you have allowed;
-- understand how the App is used, fix problems and improve the game.
+- send notifications you have allowed, in your language;
+- run games over FaceTime that you start or join;
+- understand how the App is used, fix crashes and slow screens, and improve the game.
 
 ## Who we share information with
 
-We do not sell your personal information, and we do not share it for advertising. We share information only with service providers that run parts of the App for us:
+We do not sell your personal information, we do not share it for advertising, and we do not track you across other companies' apps or websites. We share information only with service providers that run parts of the App for us:
 
-- **Google** (Firebase Authentication, Cloud Firestore, Firebase Analytics and Firebase Cloud Messaging; and Google Sign-In and Google Play if you use them);
-- **Apple** (Sign in with Apple and the App Store, if you use them);
-- **RevenueCat** (purchases);
-- **Algolia** (deck search).
+- **Google** (Firebase Authentication, Cloud Firestore, Cloud Functions, Firebase Hosting, Cloud Storage, Firebase Analytics, Crashlytics, Performance Monitoring and Firebase Cloud Messaging; and Google Sign-In and Google Play if you use them);
+- **Apple** (Sign in with Apple, SharePlay and the App Store, if you use them);
+- **RevenueCat** (purchases).
 
 Each of these providers processes information under its own privacy policy. We may also share information if the law requires it.
 
